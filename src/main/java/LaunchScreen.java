@@ -82,9 +82,9 @@ public class LaunchScreen {
         spin.setCycleCount(Animation.INDEFINITE);
         spin.play();
 
-        // ---------- launch screen music (src/main/resources/audio/launch_bgm.wav) ----------
+        // ---------- launch screen music (src/main/resources/audio/menu_theme.mp3) ----------
         // Follows the Music (BGM) slider and Mute. If the file is missing, the screen is just silent.
-        Sound.playMusic("launch_bgm.wav");
+        Sound.playMusic("menu_theme.mp3");
 
         // ---------- scale to window, keep 16:9 (black bars if needed) ----------
         root.getChildren().add(canvas);
@@ -135,11 +135,12 @@ public class LaunchScreen {
     private void startGame() {
         if (starting) return;          // ignore double-clicks
         starting = true;
+        Sound.stopMusic();             // launch music stops immediately when PLAY is clicked
         FadeTransition fade = new FadeTransition(Duration.millis(400), canvas);
         fade.setToValue(0);
         fade.setOnFinished(e -> {
             stop();
-            Sound.stopMusic();          // launch music stops when the game starts
+            Sound.stopMusic();
             onPlay.run();
         });
         fade.play();
